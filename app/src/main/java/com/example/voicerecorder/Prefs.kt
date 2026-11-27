@@ -23,7 +23,13 @@ class Prefs(context: Context) {
         get() = prefs.getBoolean(KEY_ENABLED, true)
         set(value) = prefs.edit().putBoolean(KEY_ENABLED, value).apply()
 
+    /** Auto-start recording when a phone call becomes active. Off by default. */
+    var autoRecordCalls: Boolean
+        get() = prefs.getBoolean(KEY_AUTO_CALLS, false)
+        set(value) = prefs.edit().putBoolean(KEY_AUTO_CALLS, value).apply()
+
     companion object {
         private const val KEY_ENABLED = "recording_enabled"
+        private const val KEY_AUTO_CALLS = "auto_record_calls"
     }
 }

@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
 
         setupRecyclerView()
         setupEnableToggle()
+        setupAutoRecordToggle()
         setupRecordButton()
         setupUnlockButton()
 
@@ -68,6 +69,14 @@ class MainActivity : AppCompatActivity() {
             prefs.recordingEnabled = checked
             if (!checked && isRecording) stopRecording()
             updateRecordButton()
+        }
+    }
+
+    private fun setupAutoRecordToggle() {
+        binding.autoRecordSwitch.isChecked = prefs.autoRecordCalls
+        binding.autoRecordSwitch.setOnCheckedChangeListener { _, checked ->
+            prefs.autoRecordCalls = checked
+            if (checked) requestPhonePermission()
         }
     }
 
@@ -184,11 +193,22 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             needed.add(Manifest.permission.POST_NOTIFICATIONS)
         }
+        if (prefs.autoRecordCalls) {
+            needed.add(Manifest.permission.READ_PHONE_STATE)
+        }
         val toRequest = needed.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
         }
         if (toRequest.isNotEmpty()) {
             permissionLauncher.launch(toRequest.toTypedArray())
+        }
+    }
+
+    private fun requestPhonePermission() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            permissionLauncher.launch(arrayOf(Manifest.permission.READ_PHONE_STATE))
         }
     }
 

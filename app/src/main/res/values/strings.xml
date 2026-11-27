@@ -4,6 +4,8 @@
     <string name="transparency_note">Records from the microphone with a visible notification while active. Recordings are encrypted on this device and unlocked with your fingerprint or screen lock.</string>
 
     <string name="enable_recording">Enable voice recording</string>
+    <string name="auto_record_calls">Auto-record phone calls</string>
+    <string name="auto_record_hint">Starts recording automatically when a call becomes active and stops when it ends. Records from the mic — put the call on speakerphone to capture both sides.</string>
     <string name="start_recording">Start recording</string>
     <string name="stop_recording">Stop recording</string>
 

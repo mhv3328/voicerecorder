@@ -47,28 +47,39 @@ class RecordingService : Service() {
 
         createChannel()
         val notification = buildNotification()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                NOTIFICATION_ID,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
-        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
 
-        val temp = File.createTempFile("rec_", ".m4a", cacheDir)
-        tempFile = temp
+            val temp = File.createTempFile("rec_", ".m4a", cacheDir)
+            tempFile = temp
 
-        recorder = buildRecorder().apply {
-            setAudioSource(MediaRecorder.AudioSource.MIC)
-            setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            setAudioEncodingBitRate(128_000)
-            setAudioSamplingRate(44_100)
-            setOutputFile(temp.absolutePath)
-            prepare()
-            start()
+            recorder = buildRecorder().apply {
+                setAudioSource(MediaRecorder.AudioSource.MIC)
+                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                setAudioEncodingBitRate(128_000)
+                setAudioSamplingRate(44_100)
+                setOutputFile(temp.absolutePath)
+                prepare()
+                start()
+            }
+        } catch (e: Exception) {
+            // On Android 13/14 the OS can refuse a mic foreground service started
+            // from the background (e.g. auto-triggered by a call). Clean up quietly.
+            recorder?.runCatching { release() }
+            recorder = null
+            tempFile?.delete()
+            tempFile = null
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
         }
     }
 

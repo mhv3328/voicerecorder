@@ -27,6 +27,20 @@
         android:text="@string/enable_recording"
         android:paddingVertical="8dp" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/autoRecordSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/auto_record_calls"
+        android:paddingVertical="8dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/auto_record_hint"
+        android:textSize="12sp"
+        android:paddingBottom="8dp" />
+
     <TextView
         android:id="@+id/statusText"
         android:layout_width="match_parent"
