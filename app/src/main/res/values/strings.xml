@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice Recorder</string>
+    <string name="transparency_note">Records from the microphone with a visible notification while active. Recordings are encrypted on this device and unlocked with your fingerprint or screen lock.</string>
+
+    <string name="enable_recording">Enable voice recording</string>
+    <string name="start_recording">Start recording</string>
+    <string name="stop_recording">Stop recording</string>
+
+    <string name="status_idle">Ready.</string>
+    <string name="status_recording">Recording…</string>
+    <string name="status_disabled">Recording is disabled. Turn on the switch above to record.</string>
+
+    <string name="saved_recordings">Saved recordings</string>
+    <string name="locked_hint">Your recordings are locked. Unlock to view and play them.</string>
+    <string name="unlock">Unlock</string>
+    <string name="no_recordings">No recordings yet.</string>
+
+    <string name="play">Play</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="playing">Playing…</string>
+    <string name="play_error">Could not play: %1$s</string>
+    <string name="size_kb">%1$d KB</string>
+
+    <string name="delete_title">Delete recording?</string>
+    <string name="delete_message">This recording will be permanently removed.</string>
+
+    <string name="mic_required">Microphone permission is required to record.</string>
+    <string name="no_lock_configured">Set up a fingerprint or screen lock in system settings to protect your recordings.</string>
+
+    <string name="unlock_title">Unlock recordings</string>
+    <string name="unlock_subtitle">Verify it\'s you to view your recordings</string>
+
+    <string name="recording_active">Recording in progress</string>
+    <string name="recording_active_text">Voice Recorder is recording audio.</string>
+    <string name="recording_channel">Recording status</string>
+    <string name="recording_channel_desc">Shows an ongoing notification while recording.</string>
+</resources>
